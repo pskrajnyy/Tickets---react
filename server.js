@@ -25,6 +25,7 @@ app.use("/api/", seatsRoutes);
 
 // Serve static files from the React app
 app.use(express.static(path.join(__dirname + "/client/build")));
+app.use(helmet());
 app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname + "/client/build/index.html"));
 });
